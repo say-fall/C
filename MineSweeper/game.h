@@ -17,6 +17,6 @@ void Init_board(char board[ROWS][COLS], int row, int col, char set);
 //¥Ú”°∆Â≈Ã
 void Display_board(char board[ROWS][COLS], int row, int col);
 //…Ë÷√¿◊
-void Set_mine(char mine[ROWS][ROWS], int row, int col);
+void Set_mine(char mine[ROWS][COLS], int row, int col);
 //ºÏ≤È¿◊
 void Mine_clearance(char mine[ROWS][COLS], char show[ROWS][COLS], int row, int col);

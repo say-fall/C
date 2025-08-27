@@ -18,9 +18,9 @@ void game()
 	char show[ROWS][COLS];
 	Init_board(mine, ROWS, COLS, '0');
 	Init_board(show, ROWS, COLS, '*');
-	//Display_board(mine, ROW, COL);
 	Display_board(show, ROW, COL);
 	Set_mine(mine, ROW, COL);
+	Display_board(mine, ROW, COL);
 	Mine_clearance(mine, show, ROW, COL);
 	return;
 }

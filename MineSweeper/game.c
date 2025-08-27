@@ -44,13 +44,13 @@ void Display_board(char board[ROWS][COLS], int row, int col)
 void Set_mine(char mine[ROWS][COLS],int row, int col)
 {
 	// 设置时间戳，随机雷
-	srand((unsigned int)time(NULL));
 	int count = ESAY_MineSweeper;
+	srand((unsigned int)time(NULL));
 	while (count > 0)
 	{
 		int x = rand() % row + 1;
 		int y = rand() % col + 1;
-		if (mine[x][y] != 1)
+		if (mine[x][y] != '1')
 		{
 			mine[x][y] = '1';
 			count--;
@@ -83,9 +83,9 @@ void Mine_clearance(char mine[ROWS][COLS], char show[ROWS][COLS],int row,int col
 		scanf("%d %d", &x, &y);
 		if (x > 0 && x < ROW + 1 && y>0 && y < COL + 1)
 		{
-			if (mine[x][y] == 1)
+			if (mine[x][y] == '1')
 			{
-				printf("抱歉，死了");
+				printf("抱歉，死了\n");
 				Display_board(mine, ROW, COL);
 				break;
 			}
@@ -93,21 +93,23 @@ void Mine_clearance(char mine[ROWS][COLS], char show[ROWS][COLS],int row,int col
 			{
 				if (show[x][y] != '*')
 				{
-					printf("已经输入过，重新输入");
+					printf("已经输入过，重新输入\n");
 				}
 				else
+				{
 					show[x][y] = Count_mine(mine, x, y) + '0';
 					Display_board(show, ROW, COL);
 					win++;
+				}
 			}
 		}
 		else
 		{
-			printf("输入错误，重新输入");
+			printf("输入错误，重新输入\n");
 		}
 	}
 	if (win == row * col - ESAY_MineSweeper)
 	{
-		printf("你赢了");
+		printf("你赢了\n");
 	}
 }
