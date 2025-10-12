@@ -8,6 +8,17 @@ void test1()
 	*p = 20;
 	free(p);
 }
+//
+void test1()
+{
+	int* p = (int*)malloc(INT_MAX / 4);
+	if (p != NULL)
+	{
+		*p = 20;
+	}
+	free(p);
+	p = NULL;
+}
 
 //对动态开辟空间的越界访问
 void test2()
@@ -46,12 +57,26 @@ void test4()
 	free(p);
 }
 
+void test4()
+{
+	int* p = (int*)malloc(40);
+	int i = 0;
+	for (i = 0;i < 10;i++)
+	{
+		p++;
+	}
+	p = p - 10;
+	free(p);
+	p = NULL;
+}
+
 //对同一块动态内存多次释放
 void test5()
 {
 	int *p = (int*)malloc(40);
+	int* ptr = p;
 	free(p);
-	free(p);
+	free(ptr);
 }
 
 //动态开辟内存忘记释放（内存泄漏）
@@ -66,6 +91,8 @@ void test6()
 
 int main()
 {
-	test();
-	while (1);
+	while (1)
+	{
+		test();
+	}
 }
