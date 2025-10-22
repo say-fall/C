@@ -79,6 +79,7 @@ void SLprepend(sl* ps, sltype x)
 void delete_head(sl* ps)
 {
 	assert(ps != NULL);
+	assert(ps->size);
 	int i = 1;
 	for (i = 1;i <= ps->size ; i++)
 	{
