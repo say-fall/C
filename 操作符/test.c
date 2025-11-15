@@ -102,43 +102,54 @@
 //	return 0;
 //}
 
-//获取一个整数二进制序列中所有的偶数位和奇数位，分别打印出二进制序列
+////获取一个整数二进制序列中所有的偶数位和奇数位，分别打印出二进制序列
+//#include <stdio.h>
+//void print(int n)
+//{
+//	int count = 0;
+//	int arr1[16] = {0};
+//	int arr2[16] = {0};
+//	while (n != 0)
+//	{
+//		int m = n % 2;
+//		count++;
+//		if (count % 2 != 0)
+//		{
+//			arr1[(count - 1)/2] = m;
+//		}
+//		else
+//		{
+//			arr2[count/2 -1] = m;
+//		}
+//		n = n / 2;
+//	}
+//	printf("奇数位，从右向左依次：");
+//	for (int i = 0;i < 16; i++)
+//	{
+//		printf("%d ", arr1[i]);
+//	}
+//	printf("\n");
+//	printf("偶数位，从右向左依次：");
+//	for (int i = 0;i < 16; i++)
+//	{
+//		printf("%d ", arr2[i]);
+//	}
+//}
+//
+//
+//int main()
+//{
+//	print(0b1111);
+//	return 0;
+//}
+
+
+
 #include <stdio.h>
-void print(int n)
-{
-	int count = 0;
-	int arr1[16] = {0};
-	int arr2[16] = {0};
-	while (n != 0)
-	{
-		int m = n % 2;
-		count++;
-		if (count % 2 != 0)
-		{
-			arr1[(count - 1)/2] = m;
-		}
-		else
-		{
-			arr2[count/2 -1] = m;
-		}
-		n = n / 2;
-	}
-	printf("奇数位，从右向左依次：");
-	for (int i = 0;i < 16; i++)
-	{
-		printf("%d ", arr1[i]);
-	}
-	printf("\n");
-	printf("偶数位，从右向左依次：");
-	for (int i = 0;i < 16; i++)
-	{
-		printf("%d ", arr2[i]);
-	}
-}
-
-
 int main()
 {
-	print(0b1111);
-	return 0;
+    int i = 1;
+    int ret = (++i) + (++i) + (++i);
+    printf("ret = %d\n", ret);
+    return 0;
 }
