@@ -1,16 +1,16 @@
-#define _CRT_SECURE_NO_WARNINGS 1
+ï»¿#define _CRT_SECURE_NO_WARNINGS 1
 #include "game.h"
 
 void menu()
 {
 	printf("************************\n");
-	printf("*******   É¨À×   *******\n");
+	printf("*******   æ‰«é›·   *******\n");
 	printf("*******  1.play  *******\n");
 	printf("*******  0.exit  *******\n");
 	printf("************************\n");
 }
 
-//³õÊ¼»¯ÆåÅÌ
+//åˆå§‹åŒ–æ£‹ç›˜
 void Init_Board(char arr[ROWS][COLS], int row, int col,char set)
 {
 	for (int i = 0;i < row;i++)
@@ -22,7 +22,7 @@ void Init_Board(char arr[ROWS][COLS], int row, int col,char set)
 	}
 }
 
-//ÂñÀ×
+//åŸ‹é›·
 void Set(char arr[ROWS][COLS], int row, int col,int mine)
 {
 	srand((unsigned int)time(NULL));
@@ -38,7 +38,7 @@ void Set(char arr[ROWS][COLS], int row, int col,int mine)
 	}
 }
 
-//´òÓ¡ÆåÅÌ
+//æ‰“å°æ£‹ç›˜
 void Print_Board(char arr[ROWS][COLS], int row, int col)
 {
 	for (int i = 0;i <= ROW;i++)
@@ -58,7 +58,7 @@ void Print_Board(char arr[ROWS][COLS], int row, int col)
 	printf("\n");
 }
 
-//×Ô¶¯¼ì²é
+//è‡ªåŠ¨æ£€æŸ¥
 void Check_mine_a(char arr[ROWS][COLS], char arr1[ROWS][COLS], int x, int y,int row,int col, int mine)
 {
 	if (x >= 1 && x <= row && y >= 1 && y <= col)
@@ -71,7 +71,7 @@ void Check_mine_a(char arr[ROWS][COLS], char arr1[ROWS][COLS], int x, int y,int 
 			arr1[x][y] = ret + '0';
 			if (arr1[x][y] == '0')
 			{
-				//¼ì²éÖÜÎ§
+				//æ£€æŸ¥å‘¨å›´
 				if (arr1[x - 1][y - 1] == '*')
 				{
 					Check_mine_a(arr, arr1, x - 1, y - 1, row, col, mine);
@@ -111,17 +111,17 @@ void Check_mine_a(char arr[ROWS][COLS], char arr1[ROWS][COLS], int x, int y,int 
 		return;
 	}
 }
-//¼ì²éÀ×
+//æ£€æŸ¥é›·
 void Check_mine(char arr[ROWS][COLS], char arr1[ROWS][COLS], int row, int col, int mine,int* win)
 {
 	int x, y = 0;
-	printf("ÇëÊäÈëÄúÒª¼ì²éµÄ×ø±ê(ÀıÈç£ºx,y)£º\n");
+	printf("è¯·è¾“å…¥æ‚¨è¦æ£€æŸ¥çš„åæ ‡(ä¾‹å¦‚ï¼šx,y)ï¼š\n");
 	scanf("%d,%d", &x, &y);
 	if (1 <= x && x <= row && 1 <= y && y <= col)
 	{
 		if (arr[x][y] == '1')
 		{
-			printf("´ËÎ»ÖÃÓĞÀ×£¬ÓÎÏ·½áÊø\n");
+			printf("æ­¤ä½ç½®æœ‰é›·ï¼Œæ¸¸æˆç»“æŸ\n");
 			for (int i = 1;i <= row;i++)
 			{
 				for (int j = 1;j <= col;j++)
@@ -158,27 +158,27 @@ void Check_mine(char arr[ROWS][COLS], char arr1[ROWS][COLS], int row, int col, i
 							}
 						}
 					}
-					printf("»¹Ê£ÏÂ%d´¦Î´¼ì²é\n", col * row - *win);
+					printf("è¿˜å‰©ä¸‹%då¤„æœªæ£€æŸ¥\n", col * row - *win);
 			}
 			else
 			{
-				printf("ÊäÈëÖØ¸´»òÕßÒÑ¾­±ê¼Ç£¬ÇëÖØĞÂÊäÈë:\n");
+				printf("è¾“å…¥é‡å¤æˆ–è€…å·²ç»æ ‡è®°ï¼Œè¯·é‡æ–°è¾“å…¥:\n");
 			}
 		}
 	}
 	else
 	{
-		printf("ÊäÈë´íÎó£¬ÖØĞÂÊäÈë\n");
+		printf("è¾“å…¥é”™è¯¯ï¼Œé‡æ–°è¾“å…¥\n");
 	}
 }
 
 
 
-//±ê¼ÇÀ×
+//æ ‡è®°é›·
 void Sign_mine(char arr[ROWS][COLS], char arr1[ROWS][COLS], int row, int col, int mine)
 {
 	int x, y = 0;
-	printf("ÇëÊäÈëÄúÒª±ê¼ÇµÄ×ø±ê(ÀıÈç£ºx,y)£º\n");
+	printf("è¯·è¾“å…¥æ‚¨è¦æ ‡è®°çš„åæ ‡(ä¾‹å¦‚ï¼šx,y)ï¼š\n");
 	scanf("%d,%d", &x, &y);
 	if (1 <= x && x <= row && 1 <= y && y <= col)
 	{
@@ -189,16 +189,16 @@ void Sign_mine(char arr[ROWS][COLS], char arr1[ROWS][COLS], int row, int col, in
 		}
 		else
 		{
-			printf("ÊäÈë´íÎó£¬ÖØĞÂÊäÈë\n");
+			printf("è¾“å…¥é”™è¯¯ï¼Œé‡æ–°è¾“å…¥\n");
 		}
 	}
 }
 
-//È¡Ïû±ê¼Ç
+//å–æ¶ˆæ ‡è®°
 void unSign_mine(char arr[ROWS][COLS], char arr1[ROWS][COLS], int row, int col, int mine)
 {
 	int x, y = 0;
-	printf("ÇëÊäÈëÄúÒªÈ¡Ïû±ê¼ÇµÄ×ø±ê(ÀıÈç£ºx,y)£º\n");
+	printf("è¯·è¾“å…¥æ‚¨è¦å–æ¶ˆæ ‡è®°çš„åæ ‡(ä¾‹å¦‚ï¼šx,y)ï¼š\n");
 	scanf("%d,%d", &x, &y);
 	if (1 <= x && x <= row && 1 <= y && y <= col)
 	{
@@ -209,19 +209,19 @@ void unSign_mine(char arr[ROWS][COLS], char arr1[ROWS][COLS], int row, int col, 
 		}
 		else
 		{
-			printf("ÊäÈë´íÎó£¬ÖØĞÂÊäÈë\n");
+			printf("è¾“å…¥é”™è¯¯ï¼Œé‡æ–°è¾“å…¥\n");
 		}
 	}
 }
 
-//Ñ¡Ôñ
+//é€‰æ‹©
 void Option(char arr[ROWS][COLS], char arr1[ROWS][COLS], int row, int col, int mine)
 {
 	int win = 0;
 	do
 	{
 		int opp = 0;
-		printf("ÇëÊäÈëÄúµÄÑ¡Ôñ\n1£ºÉ¨À×\n2£º±ê¼Ç\n3£ºÈ¡Ïû±ê¼Ç\n4£ºÍË³ö\n");
+		printf("è¯·è¾“å…¥æ‚¨çš„é€‰æ‹©\n1ï¼šæ‰«é›·\n2ï¼šæ ‡è®°\n3ï¼šå–æ¶ˆæ ‡è®°\n4ï¼šé€€å‡º\n");
 		scanf("%d", &opp);
 		switch (opp)
 		{
@@ -230,7 +230,7 @@ void Option(char arr[ROWS][COLS], char arr1[ROWS][COLS], int row, int col, int m
 			Check_mine(arr, arr1, ROW, COL, MINE, &win);
 			if (win == (row * col) - mine)
 			{
-				printf("ÅÅÀ×³É¹¦£¡\n");
+				printf("æ’é›·æˆåŠŸï¼\n");
 			}
 			break;
 		}
@@ -251,7 +251,7 @@ void Option(char arr[ROWS][COLS], char arr1[ROWS][COLS], int row, int col, int m
 		}
 		default:
 		{
-			printf("ÊäÈë´íÎó£¬ÖØĞÂÊäÈë£¡\n");
+			printf("è¾“å…¥é”™è¯¯ï¼Œé‡æ–°è¾“å…¥ï¼\n");
 			break;
 		}
 		}
@@ -259,19 +259,19 @@ void Option(char arr[ROWS][COLS], char arr1[ROWS][COLS], int row, int col, int m
 	
 }
 
-//É¨À×
+//æ‰«é›·
 void game()
 {
-	printf("ÓÎÏ·¿ªÊ¼\n");
+	printf("æ¸¸æˆå¼€å§‹\n");
 	char mine[ROWS][COLS];
 	char show[ROWS][COLS];
-	//³õÊ¼»¯Á½¸öÆåÅÌ
+	//åˆå§‹åŒ–ä¸¤ä¸ªæ£‹ç›˜
 	Init_Board(mine, ROWS, COLS, '0');
 	Init_Board(show, ROWS, COLS, '*');
 	//Print_Board(mine, ROW, COL);
 	Print_Board(show, ROW, COL);
-	//²¼ÖÃÀ×
+	//å¸ƒç½®é›·
 	Set(mine, ROW, COL, MINE);
-	//Ñ¡Ôñ
+	//é€‰æ‹©
 	Option(mine, show, ROW, COL, MINE);
 }
